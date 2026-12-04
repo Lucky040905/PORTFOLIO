@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucky – B.Tech CSE Student & Web Developer</title>
+  <meta name="description" content="Portfolio of Lucky, Computer Science student at NIT Srinagar.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --paper: #f7f6f1;
+      --card: #ffffff;
+      --ink: #141a33;
+      --muted: #5b6078;
+      --line: #d9d8cf;
+      --blue: #2438d6;
+      --blue-soft: #e4e8ff;
+      --tomato: #ff5a3c;
+      --grid: rgba(36, 56, 214, .07);
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Newsreader", Georgia, serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0f1226; --card: #171b36; --ink: #eceefc; --muted: #a0a6c8;
+        --line: #2b3058; --blue: #8c9bff; --blue-soft: #232a5c; --tomato: #ff7a5f;
+        --grid: rgba(140, 155, 255, .08);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0; color: var(--ink); background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family: var(--body); font-size: 1.15rem; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
+    .wrap { width: min(1040px, 92%); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+
+    /* ---------- Nav ---------- */
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+    .logo span { color: var(--tomato); }
+    nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-weight: 500; font-size: 1rem; }
+    nav a { padding: .3rem 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+    nav a:hover { color: var(--blue); border-color: var(--tomato); }
+    .burger { display: none; background: none; border: 0; color: var(--ink); font-size: 1.4rem; cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 8vw, 6rem); }
+    .hero .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3rem; align-items: center; }
+    .hello { font-family: var(--display); font-weight: 500; color: var(--muted); margin: 0 0 1rem; font-size: 1.1rem; }
+    .hero h1 { font-size: clamp(2.8rem, 7.5vw, 5.6rem); font-weight: 800; letter-spacing: -.03em; }
+    .hero h1 .scribble { background: linear-gradient(transparent 62%, var(--tomato) 62%, var(--tomato) 90%, transparent 90%); }
+    .hero p.lead { max-width: 34em; color: var(--muted); font-size: 1.25rem; margin: 1.4rem 0 2rem; }
+    .actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 700; font-size: 1rem; padding: .85rem 1.5rem; border-radius: 10px; border: 2px solid var(--ink); transition: transform .15s, box-shadow .15s; }
+    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1226; } }
+    .btn:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--tomato); }
+
+    /* ID card */
+    .idcard { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 1.6rem; box-shadow: 8px 8px 0 var(--blue); transform: rotate(-2deg); font-family: var(--display); }
+    .avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 2.2rem; font-weight: 800; border: 2px solid var(--ink); margin-bottom: 1rem; }
+    .idcard h2 { font-size: 1.5rem; }
+    .idcard dl { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; font-size: .95rem; }
+    .idcard dt { color: var(--muted); }
+    .idcard dd { margin: 0; font-weight: 500; }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem; }
+    .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.02em; }
+    .sec-head::after { content: ""; flex: 1; border-top: 2px dashed var(--line); }
+
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+    .about p { margin: 0 0 1rem; }
+    .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.6rem; align-self: start; }
+    .facts h3 { font-size: 1.1rem; margin-bottom: .8rem; }
+    .facts ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .facts li { margin-bottom: .4rem; }
+
+    /* Skills */
+    .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+    .skill-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .skill-box h3 { font-size: 1.05rem; margin-bottom: .9rem; display: flex; gap: .6rem; align-items: center; }
+    .skill-box h3 i { color: var(--tomato); }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chips span { font-family: var(--display); font-weight: 500; font-size: .85rem; background: var(--blue-soft); color: var(--blue); padding: .28rem .7rem; border-radius: 999px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+    .project { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 1.6rem; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .project:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--tomato); }
+    .project .ico { font-size: 1.5rem; color: var(--blue); margin-bottom: 1rem; }
+    .project h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+    .project p { margin: 0 0 1.1rem; color: var(--muted); font-size: 1.05rem; flex: 1; }
+    .project a.link { font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--blue); }
+    .project a.link:hover { color: var(--tomato); }
+
+    /* Activities timeline */
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px dashed var(--line); }
+    .timeline li { position: relative; padding: 0 0 1.8rem 1.4rem; }
+    .timeline li::before { content: ""; position: absolute; left: -2.15rem; top: .45rem; width: 14px; height: 14px; border-radius: 50%; background: var(--tomato); border: 3px solid var(--paper); }
+    .timeline h3 { font-size: 1.2rem; }
+    .timeline .meta { font-family: var(--display); font-size: .9rem; color: var(--blue); margin: .15rem 0 .35rem; font-weight: 500; }
+    .timeline p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact .box { background: var(--blue); color: #fff; border-radius: 22px; padding: clamp(2.2rem, 6vw, 4rem) 1.5rem; }
+    @media (prefers-color-scheme: dark) { .contact .box { color: #0f1226; } }
+    .contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: .8rem; }
+    .contact p { max-width: 32em; margin: 0 auto 1.8rem; opacity: .92; }
+    .socials { display: flex; justify-content: center; gap: .9rem; flex-wrap: wrap; }
+    .socials a { font-family: var(--display); font-weight: 700; display: inline-flex; gap: .6rem; align-items: center; padding: .8rem 1.4rem; border-radius: 10px; background: var(--paper); color: var(--ink); transition: transform .15s; }
+    .socials a:hover { transform: translateY(-3px); }
+
+    footer { padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: .95rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .hero .wrap, .about { grid-template-columns: 1fr; }
+      .idcard { max-width: 340px; transform: rotate(-1.5deg); }
+    }
+    @media (max-width: 680px) {
+      .burger { display: block; }
+      nav ul { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 4%; display: none; }
+      nav ul.show { display: flex; }
+      nav li a { display: block; padding: .8rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo">lucky<span>.</span></a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="hello">Hi, I'm Lucky.</p>
+          <h1>I build things for the <span class="scribble">web</span> and learn how computers work.</h1>
+          <p class="lead">Computer Science student at NIT Srinagar. I'm looking for internships where I can build real products, write clean code and keep learning.</p>
+          <div class="actions">
+            <a href="#projects" class="btn primary">See my work <i class="fa-solid fa-arrow-down"></i></a>
+            <a href="#contact" class="btn">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="idcard" aria-label="Quick facts">
+          <div class="avatar">L</div>
+          <h2>Lucky</h2>
+          <dl>
+            <dt>Studying</dt><dd>B.Tech CSE</dd>
+            <dt>College</dt><dd>NIT Srinagar</dd>
+            <dt>CGPA</dt><dd>8.62</dd>
+            <dt>From</dt><dd>Gurugram, Haryana</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head"><h2>About me</h2></div>
+        <div class="about">
+          <div>
+            <p>I'm a third-year Computer Science and Engineering student at NIT Srinagar. I enjoy the full range of the subject, from 8085 assembly and operating system internals to building responsive websites.</p>
+            <p>Outside the classroom I'm on the core team of the FOSS Club, where I handle documentation and host our events. I've also spoken and debated at MUNs and Youth Parliament sessions, so I'm comfortable explaining technical ideas to a room.</p>
+            <p>Right now I'm following a structured plan: web development, portfolio projects, then data structures and algorithms for interview prep.</p>
+          </div>
+          <div class="facts">
+            <h3>Currently</h3>
+            <ul>
+              <li>Studying OS, Microprocessors, DAA and Python</li>
+              <li>Working through Striver's A2Z DSA sheet</li>
+              <li>Building web projects for my portfolio</li>
+              <li>Open to summer internships</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head"><h2>Skills</h2></div>
+        <div class="skill-groups">
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-code"></i> Languages</h3>
+            <div class="chips"><span>C</span><span>C++</span><span>Python</span><span>JavaScript</span></div>
+          </div>
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-globe"></i> Web</h3>
+            <div class="chips"><span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>Bootstrap</span><span>JavaScript</span></div>
+          </div>
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-database"></i> Core CS</h3>
+            <div class="chips"><span>DSA</span><span>DBMS</span><span>OOP</span><span>Operating Systems</span><span>Algorithms</span><span>Software Engineering</span></div>
+          </div>
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools</h3>
+            <div class="chips"><span>Git &amp; GitHub</span><span>Linux</span><span>VirtualBox</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="sec-head"><h2>Projects</h2></div>
+        <div class="projects">
+          <article class="project">
+            <div class="ico"><i class="fa-solid fa-wallet"></i></div>
+            <h3>Expense Tracker</h3>
+            <p>A web app to log and review daily spending, built with HTML, CSS and JavaScript while learning front-end fundamentals.</p>
+            <a class="link" href="https://lucky040905.github.io/EXPENSE_TRACKER/" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="project">
+            <div class="ico"><i class="fa-solid fa-box-open"></i></div>
+            <h3>Parcel Collection System</h3>
+            <p>A Design Thinking group project proposing a centralised way to collect parcels on campus, backed by user research and a full project report.</p>
+            <a class="link" href="./Parcel_Collection_Project_Report (2).pdf" target="_blank" rel="noopener">View report <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="project">
+            <div class="ico"><i class="fa-solid fa-lock"></i></div>
+            <h3>Banker's Algorithm Demo</h3>
+            <p>An implementation of deadlock avoidance for an Operating Systems assignment, demonstrated live in the department lab.</p>
+            <a class="link" href="./bankers.c" target="_blank" rel="noopener">View code <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          
+
+          <article class="project">
+            <div class="ico"><i class="fa-solid fa-mug-hot"></i></div>
+            <h3>Cafe Order Manager</h3>
+            <p>A Python program that handles menu items, orders and billing using lists, dictionaries and file operations.</p>
+            <a class="link" href="./cafe.py" target="_blank" rel="noopener">View code <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities">
+      <div class="wrap">
+        <div class="sec-head"><h2>Activities &amp; leadership</h2></div>
+        <ul class="timeline">
+          <li>
+            <h3>Core Team Member, FOSS Club</h3>
+            <div class="meta">NIT Srinagar</div>
+            <p>Handle documentation and stage hosting. Our events each drew 60+ participants from NIT Srinagar and other colleges.</p>
+          </li>
+          <li>
+            <h3>Co-organiser, The Open Standard Summit</h3>
+            <div class="meta">With BIS</div>
+            <p>Helping plan and run a summit on open standards.</p>
+          </li>
+          <li>
+            <h3>Bitcoin Bharat Campaign</h3>
+            <div class="meta">Campus outreach</div>
+            <p>Took part in an awareness event that brought around 40 students together.</p>
+          </li>
+          <li>
+            <h3>Indian Youth Parliament, Jaipur</h3>
+            <div class="meta">Representing Jammu and Kashmir</div>
+            <p>Took part in mock parliament sessions, including a Finance Minister role where I researched tax slabs and the two tax regimes.</p>
+          </li>
+          <li>
+            <h3>Smart India Hackathon</h3>
+            <div class="meta">Internal round</div>
+            <p>Cleared the internal round as the team's presenter.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="box">
+          <h2>Let's work together</h2>
+          <p>I'm open to internships and collaborations. The quickest way to reach me is on LinkedIn.</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/lucky-79206538a/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/Lucky040905" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="mailto:rao.luckythukran@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Lucky. Built with HTML and CSS.</div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('show');
+      burger.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('show');
+      burger.setAttribute('aria-expanded', false);
+    }));
+  </script>
+</body>
+</html>
